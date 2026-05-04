@@ -1,7 +1,7 @@
 {
   "name": "gestion-de-paie",
   "version": "1.0.0",
-  "description": "Systeme de gestion de paie - Groupe 13",
+  "description": "PayFlow - Systeme de gestion de paie",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
