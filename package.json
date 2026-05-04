@@ -1,0 +1,13 @@
+{
+  "name": "gestion-de-paie",
+  "version": "1.0.0",
+  "description": "Systeme de gestion de paie - Groupe 13",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
