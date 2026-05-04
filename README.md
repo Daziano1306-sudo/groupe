@@ -1,6 +1,6 @@
-# Gestion de Paie - Groupe 13
+# PayFlow - Gestion de Paie
 
-Systeme de gestion de paie developpe en Node.js avec Express.
+Systeme complet de gestion de paie developpe en Node.js avec Express.
 
 ## Fonctionnalites
 
@@ -9,6 +9,8 @@ Systeme de gestion de paie developpe en Node.js avec Express.
 - **Primes** : Attribution et suivi des primes
 - **Deductions** : Gestion des deductions (cotisations, etc.)
 - **Bulletins de paie** : Generation et consultation des fiches de paie
+- **Candidatures** : Systeme de candidature avec validation automatique — lors de l'approbation, le candidat est ajoute comme employe avec definition du poste et du salaire
+- **Authentification** : Gestion des comptes utilisateurs (admin / employe)
 
 ## Installation
 
@@ -24,5 +26,3 @@ Le serveur demarre sur `http://localhost:3000`
 - Backend : Node.js + Express
 - Frontend : HTML/CSS/JavaScript (SPA)
 - Stockage : Fichier JSON (`data/paie.json`)
-
-## Groupe 13 - Projet JavaScript

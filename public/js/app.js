@@ -1281,7 +1281,7 @@ async function voirBulletin(id) {
                 </div>
 
                 <div class="bulletin-footer">
-                    PayFlow &mdash; Gestion de Paie &mdash; Groupe 13 &mdash; Document genere le ${new Date(b.dateGeneration).toLocaleDateString("fr-FR")}
+                    PayFlow &mdash; Gestion de Paie &mdash; Document genere le ${new Date(b.dateGeneration).toLocaleDateString("fr-FR")}
                 </div>
             </div>
         `;
