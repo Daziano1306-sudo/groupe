@@ -31,9 +31,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const ytId = extractYouTubeId(videoUrl);
+    const driveId = extractGoogleDriveId(videoUrl);
 
     if (ytId) {
         loadYouTube(ytId);
+    } else if (driveId) {
+        loadGoogleDrive(driveId);
     } else {
         loadDirectVideo(videoUrl);
     }
@@ -48,6 +51,38 @@ document.addEventListener('DOMContentLoaded', () => {
             if (match) return match[1];
         }
         return null;
+    }
+
+    function extractGoogleDriveId(url) {
+        const patterns = [
+            /drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/,
+            /drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/,
+            /drive\.google\.com\/uc\?.*id=([a-zA-Z0-9_-]+)/
+        ];
+        for (const pattern of patterns) {
+            const match = url.match(pattern);
+            if (match) return match[1];
+        }
+        return null;
+    }
+
+    function loadGoogleDrive(fileId) {
+        loadingScreen.classList.add('hidden');
+        playerContainer.classList.remove('hidden');
+        videoPlayer.classList.add('hidden');
+        youtubePlayer.classList.remove('hidden');
+        soundToggle.classList.add('hidden');
+
+        const iframe = document.createElement('iframe');
+        iframe.src = 'https://drive.google.com/file/d/' + fileId + '/preview';
+        iframe.allow = 'autoplay; encrypted-media; fullscreen';
+        iframe.allowFullscreen = true;
+        iframe.setAttribute('frameborder', '0');
+        youtubePlayer.appendChild(iframe);
+
+        if (autoFullscreen) {
+            setTimeout(() => requestFullscreen(), 500);
+        }
     }
 
     function loadDirectVideo(url) {
