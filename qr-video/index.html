@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Video - Générateur</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>QR Video</h1>
+            <p class="subtitle">Scannez. Regardez. C'est tout.</p>
+        </header>
+
+        <main>
+            <section class="generator-section">
+                <h2>Créer un QR Code Vidéo</h2>
+
+                <div class="form-group">
+                    <label for="videoUrl">URL de la vidéo</label>
+                    <input type="url" id="videoUrl" placeholder="https://exemple.com/video.mp4" autocomplete="off">
+                    <p class="hint">Formats supportés : MP4, WebM, OGG, YouTube, Google Drive, ou tout lien vidéo direct</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="videoTitle">Titre (optionnel)</label>
+                    <input type="text" id="videoTitle" placeholder="Ma vidéo" autocomplete="off">
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="autoFullscreen">
+                        Plein écran automatique
+                    </label>
+                    <label>
+                        <input type="checkbox" id="loopVideo">
+                        Lecture en boucle
+                    </label>
+                </div>
+
+                <button id="generateBtn" class="btn-primary">Générer le QR Code</button>
+
+                <div id="qrResult" class="qr-result hidden">
+                    <div id="qrCode" class="qr-code"></div>
+                    <p class="qr-instruction">Scannez ce QR code avec votre téléphone</p>
+                    <div class="qr-actions">
+                        <button id="downloadBtn" class="btn-secondary">Télécharger le QR Code</button>
+                        <button id="copyLinkBtn" class="btn-secondary">Copier le lien</button>
+                        <button id="testBtn" class="btn-secondary">Tester le lecteur</button>
+                    </div>
+                    <p id="playerLink" class="player-link"></p>
+                </div>
+            </section>
+
+            <section class="how-it-works">
+                <h2>Comment ça marche ?</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Entrez l'URL</h3>
+                        <p>Collez le lien de votre vidéo (MP4, YouTube, etc.)</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Générez le QR Code</h3>
+                        <p>Un QR code unique est créé instantanément</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Scannez et regardez</h3>
+                        <p>La vidéo se lance automatiquement sur le téléphone</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>QR Video &mdash; Lecture instantanée par QR Code</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

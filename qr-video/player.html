@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>QR Video - Lecteur</title>
+    <link rel="stylesheet" href="css/player.css">
+</head>
+<body>
+    <!-- Loading screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loader">
+            <div class="spinner"></div>
+            <p>Chargement de la vidéo...</p>
+        </div>
+    </div>
+
+    <!-- Error screen -->
+    <div id="errorScreen" class="error-screen hidden">
+        <div class="error-content">
+            <div class="error-icon">⚠️</div>
+            <h2>Impossible de lire la vidéo</h2>
+            <p id="errorMessage">Une erreur est survenue.</p>
+            <button id="retryBtn" class="btn-retry">Réessayer</button>
+        </div>
+    </div>
+
+    <!-- Video player container -->
+    <div id="playerContainer" class="player-container hidden">
+        <!-- Title overlay -->
+        <div id="titleOverlay" class="title-overlay hidden">
+            <h1 id="videoTitle"></h1>
+        </div>
+
+        <!-- Direct video player -->
+        <video id="videoPlayer" class="video-player"
+            playsinline
+            webkit-playsinline
+            autoplay
+            muted
+            preload="auto">
+        </video>
+
+        <!-- YouTube / Google Drive embed -->
+        <div id="embedPlayer" class="embed-player hidden"></div>
+
+        <!-- Tap to play fallback (if autoplay blocked) -->
+        <div id="tapToPlay" class="tap-to-play hidden">
+            <div class="tap-content">
+                <div class="play-icon">▶</div>
+                <p>Appuyez pour lancer la vidéo</p>
+            </div>
+        </div>
+
+        <!-- Sound toggle (for autoplay with muted) -->
+        <button id="soundToggle" class="sound-toggle">
+            <span id="soundIcon">🔇</span>
+            <span id="soundText">Activer le son</span>
+        </button>
+
+        <!-- Fullscreen toggle -->
+        <button id="fullscreenToggle" class="fullscreen-toggle">
+            <span>⛶</span>
+        </button>
+    </div>
+
+    <script src="js/player.js"></script>
+</body>
+</html>
