@@ -68,42 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function loadGoogleDrive(fileId) {
-        // Try direct video playback first (no Play button)
-        const directUrl = 'https://drive.google.com/uc?export=download&id=' + fileId;
-
-        videoPlayer.muted = true;
-        videoPlayer.playsInline = true;
-        if (loop) videoPlayer.loop = true;
-
-        let fallbackTriggered = false;
-
-        videoPlayer.addEventListener('loadeddata', () => {
-            loadingScreen.classList.add('hidden');
-            playerContainer.classList.remove('hidden');
-            attemptAutoplay();
-        }, { once: true });
-
-        videoPlayer.addEventListener('error', () => {
-            if (fallbackTriggered) return;
-            fallbackTriggered = true;
-            // Fallback: use Google Drive embed preview
-            loadGoogleDriveEmbed(fileId);
-        }, { once: true });
-
-        // Timeout fallback: if video doesn't load in 8s, use embed
-        setTimeout(() => {
-            if (fallbackTriggered) return;
-            if (videoPlayer.readyState < 2) {
-                fallbackTriggered = true;
-                loadGoogleDriveEmbed(fileId);
-            }
-        }, 8000);
-
-        videoPlayer.src = directUrl;
-        videoPlayer.load();
-    }
-
-    function loadGoogleDriveEmbed(fileId) {
+        // Go directly to embed — Google Drive blocks direct video URLs (CORS)
         loadingScreen.classList.add('hidden');
         playerContainer.classList.remove('hidden');
         videoPlayer.classList.add('hidden');
@@ -111,13 +76,16 @@ document.addEventListener('DOMContentLoaded', () => {
         soundToggle.classList.add('hidden');
 
         const iframe = document.createElement('iframe');
-        iframe.src = 'https://drive.google.com/file/d/' + fileId + '/preview?autoplay=1';
+        iframe.src = 'https://drive.google.com/file/d/' + fileId + '/preview';
         iframe.allow = 'autoplay; encrypted-media; fullscreen';
         iframe.allowFullscreen = true;
+        iframe.style.width = '100%';
+        iframe.style.height = '100%';
+        iframe.style.border = 'none';
         embedPlayer.appendChild(iframe);
 
         if (autoFullscreen) {
-            setTimeout(() => requestFullscreen(), 500);
+            setTimeout(() => requestFullscreen(), 1000);
         }
     }
 
