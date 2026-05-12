@@ -36,11 +36,21 @@
         <video id="videoPlayer" class="video-player"
             playsinline
             webkit-playsinline
+            autoplay
+            muted
             preload="auto">
         </video>
 
-        <!-- YouTube embed -->
-        <div id="youtubePlayer" class="youtube-player hidden"></div>
+        <!-- YouTube / Google Drive embed -->
+        <div id="embedPlayer" class="embed-player hidden"></div>
+
+        <!-- Tap to play fallback (if autoplay blocked) -->
+        <div id="tapToPlay" class="tap-to-play hidden">
+            <div class="tap-content">
+                <div class="play-icon">▶</div>
+                <p>Appuyez pour lancer la vidéo</p>
+            </div>
+        </div>
 
         <!-- Sound toggle (for autoplay with muted) -->
         <button id="soundToggle" class="sound-toggle">

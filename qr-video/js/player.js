@@ -5,7 +5,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const retryBtn = document.getElementById('retryBtn');
     const playerContainer = document.getElementById('playerContainer');
     const videoPlayer = document.getElementById('videoPlayer');
-    const youtubePlayer = document.getElementById('youtubePlayer');
+    const embedPlayer = document.getElementById('embedPlayer');
+    const tapToPlay = document.getElementById('tapToPlay');
     const titleOverlay = document.getElementById('titleOverlay');
     const videoTitle = document.getElementById('videoTitle');
     const soundToggle = document.getElementById('soundToggle');
@@ -67,18 +68,53 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function loadGoogleDrive(fileId) {
+        // Try direct video playback first (no Play button)
+        const directUrl = 'https://drive.google.com/uc?export=download&id=' + fileId;
+
+        videoPlayer.muted = true;
+        videoPlayer.playsInline = true;
+        if (loop) videoPlayer.loop = true;
+
+        let fallbackTriggered = false;
+
+        videoPlayer.addEventListener('loadeddata', () => {
+            loadingScreen.classList.add('hidden');
+            playerContainer.classList.remove('hidden');
+            attemptAutoplay();
+        }, { once: true });
+
+        videoPlayer.addEventListener('error', () => {
+            if (fallbackTriggered) return;
+            fallbackTriggered = true;
+            // Fallback: use Google Drive embed preview
+            loadGoogleDriveEmbed(fileId);
+        }, { once: true });
+
+        // Timeout fallback: if video doesn't load in 8s, use embed
+        setTimeout(() => {
+            if (fallbackTriggered) return;
+            if (videoPlayer.readyState < 2) {
+                fallbackTriggered = true;
+                loadGoogleDriveEmbed(fileId);
+            }
+        }, 8000);
+
+        videoPlayer.src = directUrl;
+        videoPlayer.load();
+    }
+
+    function loadGoogleDriveEmbed(fileId) {
         loadingScreen.classList.add('hidden');
         playerContainer.classList.remove('hidden');
         videoPlayer.classList.add('hidden');
-        youtubePlayer.classList.remove('hidden');
+        embedPlayer.classList.remove('hidden');
         soundToggle.classList.add('hidden');
 
         const iframe = document.createElement('iframe');
-        iframe.src = 'https://drive.google.com/file/d/' + fileId + '/preview';
+        iframe.src = 'https://drive.google.com/file/d/' + fileId + '/preview?autoplay=1';
         iframe.allow = 'autoplay; encrypted-media; fullscreen';
         iframe.allowFullscreen = true;
-        iframe.setAttribute('frameborder', '0');
-        youtubePlayer.appendChild(iframe);
+        embedPlayer.appendChild(iframe);
 
         if (autoFullscreen) {
             setTimeout(() => requestFullscreen(), 500);
@@ -118,21 +154,39 @@ document.addEventListener('DOMContentLoaded', () => {
         const playPromise = videoPlayer.play();
         if (playPromise !== undefined) {
             playPromise.then(() => {
+                // Autoplay succeeded
                 if (autoFullscreen) requestFullscreen();
             }).catch(() => {
+                // Autoplay blocked — try muted
                 videoPlayer.muted = true;
-                videoPlayer.play().catch(() => {
-                    showError('Impossible de lancer la lecture automatique.');
+                videoPlayer.play().then(() => {
+                    if (autoFullscreen) requestFullscreen();
+                }).catch(() => {
+                    // Even muted autoplay blocked — show tap to play
+                    showTapToPlay();
                 });
             });
         }
+    }
+
+    function showTapToPlay() {
+        tapToPlay.classList.remove('hidden');
+        tapToPlay.addEventListener('click', () => {
+            tapToPlay.classList.add('hidden');
+            videoPlayer.muted = true;
+            videoPlayer.play().then(() => {
+                if (autoFullscreen) requestFullscreen();
+            }).catch(() => {
+                showError('Impossible de lancer la lecture.');
+            });
+        }, { once: true });
     }
 
     function loadYouTube(ytId) {
         loadingScreen.classList.add('hidden');
         playerContainer.classList.remove('hidden');
         videoPlayer.classList.add('hidden');
-        youtubePlayer.classList.remove('hidden');
+        embedPlayer.classList.remove('hidden');
         soundToggle.classList.add('hidden');
 
         const embedParams = [
@@ -149,7 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
         iframe.src = 'https://www.youtube.com/embed/' + ytId + '?' + embedParams.join('&');
         iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
         iframe.allowFullscreen = true;
-        youtubePlayer.appendChild(iframe);
+        embedPlayer.appendChild(iframe);
 
         if (autoFullscreen) {
             setTimeout(() => requestFullscreen(), 500);
@@ -206,7 +260,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let controlsTimeout;
     playerContainer.addEventListener('click', (e) => {
         if (e.target === soundToggle || soundToggle.contains(e.target)
-            || e.target === fullscreenToggle || fullscreenToggle.contains(e.target)) {
+            || e.target === fullscreenToggle || fullscreenToggle.contains(e.target)
+            || e.target === tapToPlay || tapToPlay.contains(e.target)) {
             return;
         }
 
